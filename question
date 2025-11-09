@@ -1,0 +1,46 @@
+def mcp_neuron(inputs, weights, threshold): 
+    total_input= sum(i *w for i,w in zip(inputs, weights)) 
+    return 1 if total_input >=threshold else 0 
+def AND_gate(): 
+    print("AND Gate:") 
+    for x1 in [0,1]: 
+        for x2 in[0,1]: 
+            output=mcp_neuron([x1, x2], [1,1], threshold=2) 
+            print(f"Input: {x1}, {x2} -> Output: {output}") 
+             
+             
+def NOT_gate(): 
+    print("\nNOT Gate:") 
+    for x in [0,1]: 
+        output=mcp_neuron([x], [-1], threshold=0) 
+        print(f"Input: {x} -> Output: {output}") 
+         
+         
+def OR_gate(): 
+    print("\nOR Gate:") 
+    for x1 in [0,1]: 
+        for x2 in[0,1]: 
+            output=mcp_neuron([x1, x2], [1,1], threshold=1) 
+            print(f"Input: {x1}, {x2} -> Output: {output}") 
+             
+#for XOR GATE 
+def NOT(x): 
+    return 1 if x==0 else 0 
+def AND(x1,x2): 
+    return 1 if x1==1 and x2==1 else 0 
+def OR(x1,x2): 
+    return 1 if x1==1 or x2==1 else 0 
+def XOR(A,B): 
+    N1=AND(A, NOT(B)) 
+    N2=AND(NOT(A),B) 
+    return OR(N1,N2) 
+ 
+         
+AND_gate() 
+NOT_gate() 
+OR_gate() 
+print("\maths 6.pdfnA B | XOR") 
+print("------") 
+for A in[0,1]: 
+    for B in [0,1]: 
+        print(f"{A} {B} | {XOR(A,B)}")
